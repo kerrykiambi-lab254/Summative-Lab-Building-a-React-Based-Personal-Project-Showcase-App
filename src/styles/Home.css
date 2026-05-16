@@ -70,6 +70,54 @@
   line-height: 1.6;
 }
 
+.hero-copy {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.hero-description {
+  margin-top: 1.5rem;
+  color: #444;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  max-width: 680px;
+}
+
+.hero-visual {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.hero-card {
+  background: white;
+  padding: 1.75rem;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(139, 92, 246, 0.1);
+  border: 2px solid #e9d5ff;
+}
+
+.hero-card-accent {
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  color: white;
+  border-color: transparent;
+}
+
+.hero-card-accent h3,
+.hero-card-accent p {
+  color: white;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #ec4899;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
 @media (max-width: 768px) {
   .hero-title {
     font-size: 2.5rem;
@@ -82,5 +130,10 @@
   .hero-buttons {
     flex-direction: column;
     align-items: center;
+  }
+
+  .hero-copy,
+  .hero-visual {
+    width: 100%;
   }
 }

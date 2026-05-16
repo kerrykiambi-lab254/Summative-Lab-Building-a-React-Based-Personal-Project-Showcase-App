@@ -148,3 +148,33 @@ html {
   gap: 1rem;
   margin-top: 2rem;
 }
+
+.search-bar {
+  margin: 1.5rem 0;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 2px solid rgba(139, 92, 246, 0.2);
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.search-input:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.08);
+}
+
+.products-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.form-wrapper {
+  max-width: 920px;
+  margin: 0 auto 2rem;
+}

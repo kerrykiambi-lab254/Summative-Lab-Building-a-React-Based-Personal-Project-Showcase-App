@@ -8,7 +8,7 @@ const ProjectDetail = () => {
   const [projects] = useLocalStorage('projects', []);
   const navigate = useNavigate();
 
-  const project = projects.find((p) => p.id === parseInt(id));
+  const project = projects.find((item) => item.id === parseInt(id, 10));
 
   if (!project) {
     return (
@@ -32,30 +32,29 @@ const ProjectDetail = () => {
         <h1>{project.title}</h1>
         <p className="project-detail-description">{project.description}</p>
 
-        {project.technologies && (
-          <div className="detail-section">
-            <h3>Technologies Used</h3>
-            <p className="tech-list">{project.technologies}</p>
-          </div>
-        )}
-
-        {project.link && (
-          <div className="detail-section">
-            <h3>Project Link</h3>
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="project-link"
-            >
-              Visit Project →
-            </a>
-          </div>
-        )}
+        <div className="detail-section">
+          <h3>Project Information</h3>
+          <p className="tech-list">
+            <strong>Technologies:</strong> {project.technologies || 'N/A'}
+            <br />
+            {project.link && (
+              <>
+                <strong>Link:</strong> <a href={project.link}>{project.link}</a>
+                <br />
+              </>
+            )}
+          </p>
+        </div>
 
         <div className="detail-actions">
           <button
             className="btn btn-info"
+            onClick={() => navigate(`/projects/${project.id}/edit`)}
+          >
+            Edit Project
+          </button>
+          <button
+            className="btn btn-primary"
             onClick={() => navigate('/projects')}
           >
             Back to Projects

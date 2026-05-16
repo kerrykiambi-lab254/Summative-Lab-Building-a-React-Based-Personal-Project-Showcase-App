@@ -7,26 +7,23 @@ const About = () => {
       <h1>About Me</h1>
       <div className="about-content">
         <div className="about-text">
-          <h2>Welcome to My Portfolio</h2>
+          <h2>Frontend Developer & Portfolio Creator</h2>
           <p>
-            I'm a passionate React developer dedicated to creating beautiful, functional web applications. 
-            This portfolio showcases my recent projects and technical skills.
+            I build responsive web applications that highlight projects and skills clearly. This portfolio helps share recent work, technologies used, and live examples.
           </p>
 
-          <h3>Skills</h3>
+          <h3>What this portfolio includes</h3>
           <ul className="skills-list">
-            <li>React & React Router</li>
-            <li>JavaScript (ES6+)</li>
-            <li>CSS & Responsive Design</li>
-            <li>Custom Hooks & State Management</li>
-            <li>Testing with Jest & React Testing Library</li>
-            <li>Git & Version Control</li>
+            <li>Landing page with introduction and project call-to-action</li>
+            <li>Project list with create, update, and delete support</li>
+            <li>Detail views for each project entry</li>
+            <li>Route-aware navigation with React Router</li>
+            <li>Custom hooks for local storage and fetching data</li>
           </ul>
 
-          <h3>Experience</h3>
+          <h3>Technologies used</h3>
           <p>
-            I have experience building responsive web applications with modern React patterns,
-            implementing custom hooks, and ensuring code quality through comprehensive testing.
+            React, React Router, custom hooks, local storage persistence, and React Testing Library are used to create this portfolio experience.
           </p>
         </div>
       </div>

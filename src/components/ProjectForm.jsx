@@ -11,7 +11,14 @@ const ProjectForm = ({ project, onSave, onCancel }) => {
 
   useEffect(() => {
     if (project) {
-      setFormData(project);
+      setFormData({
+        title: project.title || '',
+        description: project.description || '',
+        technologies: project.technologies || '',
+        link: project.link || '',
+      });
+    } else {
+      setFormData({ title: '', description: '', technologies: '', link: '' });
     }
   }, [project]);
 
@@ -26,16 +33,25 @@ const ProjectForm = ({ project, onSave, onCancel }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.title.trim() || !formData.description.trim()) {
-      alert('Please fill in all required fields');
+      alert('Please fill in all required fields.');
       return;
     }
-    onSave(formData);
-    setFormData({ title: '', description: '', technologies: '', link: '' });
+
+    onSave({
+      title: formData.title.trim(),
+      description: formData.description.trim(),
+      technologies: formData.technologies.trim(),
+      link: formData.link.trim(),
+    });
+
+    if (!project) {
+      setFormData({ title: '', description: '', technologies: '', link: '' });
+    }
   };
 
   return (
     <form className="project-form" onSubmit={handleSubmit}>
-      <h2>{project?.id ? 'Edit Project' : 'Create New Project'}</h2>
+      <h2>{project?.id ? 'Edit Project' : 'Add New Project'}</h2>
 
       <div className="form-group">
         <label htmlFor="title">Project Title *</label>
@@ -57,7 +73,7 @@ const ProjectForm = ({ project, onSave, onCancel }) => {
           name="description"
           value={formData.description}
           onChange={handleChange}
-          placeholder="Describe your project"
+          placeholder="Describe the project"
           rows="4"
           required
         />
@@ -71,7 +87,7 @@ const ProjectForm = ({ project, onSave, onCancel }) => {
           name="technologies"
           value={formData.technologies}
           onChange={handleChange}
-          placeholder="React, Node.js, etc."
+          placeholder="React, Node, CSS"
         />
       </div>
 

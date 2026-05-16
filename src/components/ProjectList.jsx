@@ -1,89 +1,71 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useMemo, useState } from 'react';
 import useLocalStorage from '../hooks/useLocalStorage';
 import ProjectForm from './ProjectForm';
 import '../styles/ProjectList.css';
 
 const ProjectList = () => {
   const [projects, setProjects] = useLocalStorage('projects', []);
+  const [query, setQuery] = useState('');
   const [showForm, setShowForm] = useState(false);
-  const [editingProject, setEditingProject] = useState(null);
+  const [activeProject, setActiveProject] = useState(null);
 
-  const handleAddProject = (formData) => {
-    const newProject = {
-      ...formData,
-      id: editingProject?.id || Date.now(),
-    };
+  const filteredProjects = useMemo(() => {
+    const normalized = query.trim().toLowerCase();
+    if (!normalized) return projects;
 
-    if (editingProject) {
-      setProjects(projects.map((p) => (p.id === editingProject.id ? newProject : p)));
-      setEditingProject(null);
-    } else {
-      setProjects([...projects, newProject]);
-    }
+    return projects.filter((project) =>
+      project.title.toLowerCase().includes(normalized) ||
+      project.description.toLowerCase().includes(normalized) ||
+      project.technologies.toLowerCase().includes(normalized)
+    );
+  }, [projects, query]);
 
-    setShowForm(false);
+  const openNewProjectForm = () => {
+    setActiveProject(null);
+    setShowForm(true);
   };
 
-  const handleDeleteProject = (id) => {
-    if (confirm('Are you sure you want to delete this project?')) {
-      setProjects(projects.filter((p) => p.id !== id));
-    }
-  };
-
-  const handleEditProject = (project) => {
-    setEditingProject(project);
+  const openEditForm = (project) => {
+    setActiveProject(project);
     setShowForm(true);
   };
 
   const handleCancel = () => {
+    setActiveProject(null);
     setShowForm(false);
-    setEditingProject(null);
+  };
+
+  const handleSave = (projectData) => {
+    if (activeProject) {
+      setProjects(
+        projects.map((project) =>
+          project.id === activeProject.id ? { ...project, ...projectData } : project
+        )
+      );
+    } else {
+      setProjects([...projects, { ...projectData, id: Date.now() }]);
+    }
+
+    setActiveProject(null);
+    setShowForm(false);
+  };
+
+  const handleDeleteProject = (id) => {
+    if (window.confirm('Delete this project?')) {
+      setProjects(projects.filter((project) => project.id !== id));
+    }
   };
 
   return (
     <div className="projects-container">
       <div className="projects-header">
-        <h1>My Projects</h1>
-        <div className="projects-header-actions">
-          <button
-            className="btn btn-primary"
-            onClick={() => setShowForm(!showForm)}
-          >
-            {showForm ? 'Hide Form' : '➕ Add New Project'}
-          </button>
-
-          <button
-            className="btn btn-secondary"
-            onClick={async () => {
-              try {
-                const res = await fetch('https://api.github.com/users/kerrykiambi-lab254/repos');
-                if (!res.ok) throw new Error('Failed to fetch GitHub repos');
-                const data = await res.json();
-                const imported = data.map((r) => ({
-                  id: `gh-${r.id}`,
-                  title: r.name,
-                  description: r.description || 'No description',
-                  technologies: r.language || '',
-                  url: r.html_url,
-                }));
-                setProjects((prev) => {
-                  // Avoid duplicating repos already present
-                  const existingIds = new Set(prev.map((p) => p.id));
-                  const merged = [...prev];
-                  imported.forEach((imp) => {
-                    if (!existingIds.has(imp.id)) merged.push(imp);
-                  });
-                  return merged;
-                });
-              } catch (err) {
-                // eslint-disable-next-line no-console
-                console.error(err);
-                alert('Could not import GitHub projects. Check console for details.');
-              }
-            }}
-          >
-            Import from GitHub
+        <div>
+          <h1>My Projects</h1>
+          <p>Manage and share your portfolio projects in a simple showcase.</p>
+        </div>
+        <div className="products-actions">
+          <button className="btn btn-primary" onClick={openNewProjectForm}>
+            ➕ Add New Project
           </button>
         </div>
       </div>
@@ -91,45 +73,56 @@ const ProjectList = () => {
       {showForm && (
         <div className="form-wrapper">
           <ProjectForm
-            project={editingProject}
-            onSave={handleAddProject}
+            project={activeProject}
+            onSave={handleSave}
             onCancel={handleCancel}
           />
         </div>
       )}
 
-      {projects.length === 0 ? (
-        <div className="empty-state">
-          <p>No projects yet. Create one to get started!</p>
+      {!showForm && (
+        <div className="search-bar">
+          <input
+            className="search-input"
+            type="search"
+            placeholder="Search projects by title, description, or technologies..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
         </div>
-      ) : (
+      )}
+
+      {!showForm && projects.length === 0 && (
+        <div className="empty-state">
+          <p>No projects yet</p>
+        </div>
+      )}
+
+      {!showForm && projects.length > 0 && filteredProjects.length === 0 && (
+        <div className="empty-state">
+          <p>No projects matched your search. Try another keyword.</p>
+        </div>
+      )}
+
+      {!showForm && filteredProjects.length > 0 && (
         <div className="projects-grid">
-          {projects.map((project) => (
+          {filteredProjects.map((project) => (
             <div key={project.id} className="project-card">
               <h3>{project.title}</h3>
               <p className="project-description">{project.description}</p>
-              {project.technologies && (
+              <p className="project-tech">
+                <strong>Technologies:</strong> {project.technologies || 'N/A'}
+              </p>
+              {project.link && (
                 <p className="project-tech">
-                  <strong>Tech:</strong> {project.technologies}
+                  <strong>Link:</strong> <a href={project.link}>{project.link}</a>
                 </p>
               )}
               <div className="project-actions">
-                <Link
-                  to={`/projects/${project.id}`}
-                  className="btn btn-info"
-                >
-                  View
-                </Link>
-                <button
-                  className="btn btn-edit"
-                  onClick={() => handleEditProject(project)}
-                >
+                <button className="btn btn-edit" onClick={() => openEditForm(project)}>
                   Edit
                 </button>
-                <button
-                  className="btn btn-delete"
-                  onClick={() => handleDeleteProject(project.id)}
-                >
+                <button className="btn btn-delete" onClick={() => handleDeleteProject(project.id)}>
                   Delete
                 </button>
               </div>

@@ -3,12 +3,36 @@ import useLocalStorage from '../hooks/useLocalStorage';
 import ProjectForm from './ProjectForm';
 import '../styles/ProjectList.css';
 
+/**
+ * ProjectList Component - Product Catalog Management
+ * 
+ * Displays a list of products with search functionality and full CRUD operations.
+ * - READ: Displays all products from localStorage
+ * - CREATE: Form to add new products
+ * - UPDATE: Edit existing product details
+ * - DELETE: Remove products from the catalog
+ * 
+ * Features:
+ * - Real-time search filtering by title, description, or technologies
+ * - Memoized filtering for performance optimization
+ * - Toggle between list view and form view
+ * - localStorage persistence via custom hook
+ */
 const ProjectList = () => {
+  // Load projects from localStorage with empty array as default
   const [projects, setProjects] = useLocalStorage('projects', []);
+  // Search query state
   const [query, setQuery] = useState('');
+  // Toggle between list view and form view
   const [showForm, setShowForm] = useState(false);
+  // Store the project being edited (null for new projects)
   const [activeProject, setActiveProject] = useState(null);
 
+  /**
+   * useMemo optimization: Filter projects only when projects array or query changes.
+   * Prevents unnecessary filtering on every render.
+   * Searches across title, description, and technologies fields.
+   */
   const filteredProjects = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     if (!normalized) return projects;
@@ -50,6 +74,11 @@ const ProjectList = () => {
     setShowForm(false);
   };
 
+  /**
+   * DELETE operation: Remove a project from the list
+   * Confirms deletion with user before removing
+   * @param {number} id - The project ID to delete
+   */
   const handleDeleteProject = (id) => {
     if (window.confirm('Delete this project?')) {
       setProjects(projects.filter((project) => project.id !== id));

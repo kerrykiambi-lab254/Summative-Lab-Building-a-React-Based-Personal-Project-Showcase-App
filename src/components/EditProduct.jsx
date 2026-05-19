@@ -1,30 +1,31 @@
-﻿import React, { useEffect, useState } from 'react';
+﻿import React from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import useLocalStorage from '../hooks/useLocalStorage';
-import sampleProducts from '../data/sampleProducts';
+import useFetch from '../hooks/useFetch';
+import { updateProduct } from '../api/productsApi';
 import ProjectForm from './ProjectForm';
 
 const EditProduct = () => {
   const { id } = useParams();
-  const [products, setProducts] = useLocalStorage('products', sampleProducts);
-  const [product, setProduct] = useState(null);
   const navigate = useNavigate();
+  const { data: product, loading, error } = useFetch(`/api/products/${id}`);
 
-  useEffect(() => {
-    const found = products.find((item) => item.id === Number(id));
-    setProduct(found || null);
-  }, [id, products]);
-
-  const handleSave = (updatedProduct) => {
-    setProducts((current) =>
-      current.map((item) =>
-        item.id === Number(id) ? { ...item, ...updatedProduct } : item
-      )
-    );
+  const handleSave = async (updatedProduct) => {
+    await updateProduct(id, updatedProduct);
     navigate(`/products/${id}`);
   };
 
-  if (!product) {
+  if (loading) {
+    return (
+      <div className="projects-container">
+        <div className="projects-header">
+          <h1>Edit Product</h1>
+          <p>Loading product details...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !product) {
     return (
       <div className="projects-container">
         <div className="empty-state">

@@ -21,7 +21,8 @@ describe('Product CRUD operations', () => {
   it('should create a new product', async () => {
     renderWithRouter(<ProjectList />);
 
-    fireEvent.click(screen.getByRole('button', { name: /Add New Product/i }));
+    await screen.findByText(/Smart Thermostat/i);
+    fireEvent.click(await screen.findByRole('button', { name: /Add New Product/i }));
     await screen.findByRole('heading', { name: /Add New Product/i });
 
     fireEvent.change(screen.getByLabelText(/Product Name/i), { target: { value: 'Test Product' } });
@@ -33,9 +34,7 @@ describe('Product CRUD operations', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Create Product/i }));
 
-    await waitFor(() => {
-      expect(screen.getByRole('heading', { name: /Test Product/i })).toBeInTheDocument();
-    });
+    await screen.findByRole('heading', { name: /Test Product/i });
   });
 
   it('should update an existing product', async () => {
@@ -61,8 +60,8 @@ describe('Product CRUD operations', () => {
 
     expect(await screen.findByText(/Smart Thermostat/i)).toBeInTheDocument();
 
-    const deleteButton = screen.getAllByRole('button', { name: /Delete/i })[0];
-    fireEvent.click(deleteButton);
+    const deleteButton = await screen.findAllByRole('button', { name: /Delete/i });
+    fireEvent.click(deleteButton[0]);
 
     await waitFor(() => {
       expect(screen.queryByText(/Smart Thermostat/i)).not.toBeInTheDocument();

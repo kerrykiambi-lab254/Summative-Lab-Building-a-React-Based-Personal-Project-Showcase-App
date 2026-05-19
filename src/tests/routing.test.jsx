@@ -15,14 +15,14 @@ describe('Client-Side Routing', () => {
     expect(screen.getByText(/Welcome to My Portfolio/i)).toBeInTheDocument();
   });
 
-  it('should navigate to Products page', async () => {
+  it('should navigate to Products page', () => {
     render(
       <MemoryRouter initialEntries={['/products']}>
         <App />
       </MemoryRouter>
     );
-    
-    expect(await screen.findByText(/Product Catalog/i)).toBeInTheDocument();
+
+    expect(screen.getByText(/Product Catalog/i)).toBeInTheDocument();
   });
 
   it('should navigate to About page', () => {

@@ -1,15 +1,23 @@
 ﻿import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useLocalStorage from '../hooks/useLocalStorage';
+import useFetch from '../hooks/useFetch';
 import ProjectForm from './ProjectForm';
-import sampleProducts from '../data/sampleProducts';
+import {
+  createProduct,
+  updateProduct,
+  deleteProduct,
+} from '../api/productsApi';
 import '../styles/ProjectList.css';
 
 const ProjectList = () => {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useLocalStorage('productSearchQuery', '');
   const [showForm, setShowForm] = useState(false);
   const [activeProduct, setActiveProduct] = useState(null);
-  const [products, setProducts] = useLocalStorage('products', sampleProducts);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const { data: products = [], loading, error } = useFetch(
+    `/api/products?refresh=${refreshKey}`
+  );
 
   const filteredProducts = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -37,34 +45,48 @@ const ProjectList = () => {
     setShowForm(false);
   };
 
-  const handleSave = (productData) => {
+  const handleSave = async (productData) => {
     if (activeProduct) {
-      setProducts((current) =>
-        current.map((item) =>
-          item.id === activeProduct.id ? { ...item, ...productData } : item
-        )
-      );
+      await updateProduct(activeProduct.id, productData);
     } else {
-      setProducts((current) => [
-        ...current,
-        {
-          id: current.length > 0 ? Math.max(...current.map((item) => item.id)) + 1 : 1,
-          ...productData,
-        },
-      ]);
+      await createProduct(productData);
     }
 
     setActiveProduct(null);
     setShowForm(false);
+    setRefreshKey((current) => current + 1);
   };
 
-  const handleDeleteProduct = (id) => {
+  const handleDeleteProduct = async (id) => {
     if (!window.confirm('Delete this product?')) {
       return;
     }
 
-    setProducts((current) => current.filter((product) => product.id !== id));
+    await deleteProduct(id);
+    setRefreshKey((current) => current + 1);
   };
+
+  if (loading) {
+    return (
+      <div className="projects-container">
+        <div className="projects-header">
+          <h1>Product Catalog</h1>
+          <p>Loading products...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="projects-container">
+        <div className="projects-header">
+          <h1>Product Catalog</h1>
+          <p className="error-message">Unable to load products: {error}</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="projects-container">

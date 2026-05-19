@@ -1,16 +1,23 @@
 ﻿import React from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
-import useLocalStorage from '../hooks/useLocalStorage';
-import sampleProducts from '../data/sampleProducts';
+import useFetch from '../hooks/useFetch';
 import '../styles/ProjectDetail.css';
 
 const ProjectDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [products] = useLocalStorage('products', sampleProducts);
-  const product = products.find((item) => item.id === Number(id));
+  const { data: product, loading, error } = useFetch(`/api/products/${id}`);
 
-  if (!product) {
+  if (loading) {
+    return (
+      <div className="project-detail-container">
+        <h2>Product Details</h2>
+        <p>Loading product details...</p>
+      </div>
+    );
+  }
+
+  if (error || !product) {
     return (
       <div className="project-detail-container">
         <h2>Product Details</h2>

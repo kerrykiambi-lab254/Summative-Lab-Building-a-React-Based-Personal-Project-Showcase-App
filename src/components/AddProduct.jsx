@@ -1,5 +1,4 @@
-﻿import React from 'react';
-import { useNavigate } from 'react-router-dom';
+﻿import { useNavigate } from 'react-router-dom';
 import { createProduct } from '../api/productsApi';
 import ProjectForm from './ProjectForm';
 

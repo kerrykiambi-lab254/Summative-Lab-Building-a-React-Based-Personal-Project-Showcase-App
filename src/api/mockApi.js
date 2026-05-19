@@ -23,9 +23,10 @@ const writeProducts = (products) => {
 };
 
 const createJsonResponse = (payload, status = 200) => {
-  return new Response(JSON.stringify(payload), {
+  const body = status === 204 ? null : JSON.stringify(payload);
+  return new Response(body, {
     status,
-    headers: {
+    headers: status === 204 ? {} : {
       'Content-Type': 'application/json',
     },
   });
@@ -34,7 +35,7 @@ const createJsonResponse = (payload, status = 200) => {
 const parseRequestBody = async (request) => {
   try {
     return await request.json();
-  } catch (error) {
+  } catch {
     return null;
   }
 };

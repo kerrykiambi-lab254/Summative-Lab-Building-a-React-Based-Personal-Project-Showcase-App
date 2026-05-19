@@ -57,12 +57,12 @@ describe('Custom Hooks', () => {
 
   describe('useFetch', () => {
     it('should initialize with loading state', async () => {
-      global.fetch = vi.fn(() =>
+      vi.stubGlobal('fetch', vi.fn(() =>
         Promise.resolve({
           ok: true,
           json: () => Promise.resolve({ data: 'test' }),
         })
-      );
+      ));
 
       const { result } = renderHook(() => useFetch('https://api.example.com'));
       
@@ -74,12 +74,12 @@ describe('Custom Hooks', () => {
     });
 
     it('should handle fetch errors', async () => {
-      global.fetch = vi.fn(() =>
+      vi.stubGlobal('fetch', vi.fn(() =>
         Promise.resolve({
           ok: false,
           json: () => Promise.resolve({ error: 'Not found' }),
         })
-      );
+      ));
 
       const { result } = renderHook(() => useFetch('https://api.example.com'));
       

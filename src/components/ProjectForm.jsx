@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import '../styles/ProjectForm.css';
 
 /**
@@ -19,6 +19,7 @@ const ProjectForm = ({ product, onSave, onCancel }) => {
 
   useEffect(() => {
     if (product) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setFormData({
         name: product.name || '',
         description: product.description || '',

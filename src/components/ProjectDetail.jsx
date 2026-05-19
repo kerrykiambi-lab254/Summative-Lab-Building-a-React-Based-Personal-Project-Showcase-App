@@ -1,5 +1,4 @@
-﻿import React from 'react';
-import { useNavigate, useParams, Link } from 'react-router-dom';
+﻿import { useNavigate, useParams, Link } from 'react-router-dom';
 import useFetch from '../hooks/useFetch';
 import '../styles/ProjectDetail.css';
 

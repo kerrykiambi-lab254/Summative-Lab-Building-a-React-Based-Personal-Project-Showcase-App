@@ -1,100 +1,81 @@
-import React, { useMemo, useState } from 'react';
+﻿import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import useLocalStorage from '../hooks/useLocalStorage';
 import ProjectForm from './ProjectForm';
+import sampleProducts from '../data/sampleProducts';
 import '../styles/ProjectList.css';
 
-/**
- * ProjectList Component - Product Catalog Management
- * 
- * Displays a list of products with search functionality and full CRUD operations.
- * - READ: Displays all products from localStorage
- * - CREATE: Form to add new products
- * - UPDATE: Edit existing product details
- * - DELETE: Remove products from the catalog
- * 
- * Features:
- * - Real-time search filtering by title, description, or technologies
- * - Memoized filtering for performance optimization
- * - Toggle between list view and form view
- * - localStorage persistence via custom hook
- */
 const ProjectList = () => {
-  // Load projects from localStorage with empty array as default
-  const [projects, setProjects] = useLocalStorage('projects', []);
-  // Search query state
   const [query, setQuery] = useState('');
-  // Toggle between list view and form view
   const [showForm, setShowForm] = useState(false);
-  // Store the project being edited (null for new projects)
-  const [activeProject, setActiveProject] = useState(null);
+  const [activeProduct, setActiveProduct] = useState(null);
+  const [products, setProducts] = useLocalStorage('products', sampleProducts);
 
-  /**
-   * useMemo optimization: Filter projects only when projects array or query changes.
-   * Prevents unnecessary filtering on every render.
-   * Searches across title, description, and technologies fields.
-   */
-  const filteredProjects = useMemo(() => {
+  const filteredProducts = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    if (!normalized) return projects;
+    if (!normalized) return products;
 
-    return projects.filter((project) =>
-      project.title.toLowerCase().includes(normalized) ||
-      project.description.toLowerCase().includes(normalized) ||
-      project.technologies.toLowerCase().includes(normalized)
+    return products.filter((product) =>
+      product.name.toLowerCase().includes(normalized) ||
+      product.description.toLowerCase().includes(normalized) ||
+      (product.category && product.category.toLowerCase().includes(normalized))
     );
-  }, [projects, query]);
+  }, [products, query]);
 
-  const openNewProjectForm = () => {
-    setActiveProject(null);
+  const openNewProductForm = () => {
+    setActiveProduct(null);
     setShowForm(true);
   };
 
-  const openEditForm = (project) => {
-    setActiveProject(project);
+  const openEditForm = (product) => {
+    setActiveProduct(product);
     setShowForm(true);
   };
 
   const handleCancel = () => {
-    setActiveProject(null);
+    setActiveProduct(null);
     setShowForm(false);
   };
 
-  const handleSave = (projectData) => {
-    if (activeProject) {
-      setProjects(
-        projects.map((project) =>
-          project.id === activeProject.id ? { ...project, ...projectData } : project
+  const handleSave = (productData) => {
+    if (activeProduct) {
+      setProducts((current) =>
+        current.map((item) =>
+          item.id === activeProduct.id ? { ...item, ...productData } : item
         )
       );
     } else {
-      setProjects([...projects, { ...projectData, id: Date.now() }]);
+      setProducts((current) => [
+        ...current,
+        {
+          id: current.length > 0 ? Math.max(...current.map((item) => item.id)) + 1 : 1,
+          ...productData,
+        },
+      ]);
     }
 
-    setActiveProject(null);
+    setActiveProduct(null);
     setShowForm(false);
   };
 
-  /**
-   * DELETE operation: Remove a project from the list
-   * Confirms deletion with user before removing
-   * @param {number} id - The project ID to delete
-   */
-  const handleDeleteProject = (id) => {
-    if (window.confirm('Delete this project?')) {
-      setProjects(projects.filter((project) => project.id !== id));
+  const handleDeleteProduct = (id) => {
+    if (!window.confirm('Delete this product?')) {
+      return;
     }
+
+    setProducts((current) => current.filter((product) => product.id !== id));
   };
 
   return (
     <div className="projects-container">
       <div className="projects-header">
         <div>
-          <h1>My Projects</h1>
-          <p>Manage and share your portfolio projects in a simple showcase.</p>
+          <h1>Product Catalog</h1>
+          <p>Manage your products with full CRUD operations.</p>
         </div>
         <div className="products-actions">
-          <button className="btn btn-primary" onClick={openNewProjectForm}>
-            ➕ Add New Project
+          <button className="btn btn-primary" onClick={openNewProductForm}>
+            ➕ Add New Product
           </button>
         </div>
       </div>
@@ -102,7 +83,7 @@ const ProjectList = () => {
       {showForm && (
         <div className="form-wrapper">
           <ProjectForm
-            project={activeProject}
+            product={activeProduct}
             onSave={handleSave}
             onCancel={handleCancel}
           />
@@ -114,44 +95,44 @@ const ProjectList = () => {
           <input
             className="search-input"
             type="search"
-            placeholder="Search projects by title, description, or technologies..."
+            placeholder="Search products by name, description, or category..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
         </div>
       )}
 
-      {!showForm && projects.length === 0 && (
+      {!showForm && products.length === 0 && (
         <div className="empty-state">
-          <p>No projects yet</p>
+          <p>No products yet</p>
         </div>
       )}
 
-      {!showForm && projects.length > 0 && filteredProjects.length === 0 && (
+      {!showForm && products.length > 0 && filteredProducts.length === 0 && (
         <div className="empty-state">
-          <p>No projects matched your search. Try another keyword.</p>
+          <p>No products matched your search. Try another keyword.</p>
         </div>
       )}
 
-      {!showForm && filteredProjects.length > 0 && (
+      {!showForm && filteredProducts.length > 0 && (
         <div className="projects-grid">
-          {filteredProjects.map((project) => (
-            <div key={project.id} className="project-card">
-              <h3>{project.title}</h3>
-              <p className="project-description">{project.description}</p>
+          {filteredProducts.map((product) => (
+            <div key={product.id} className="project-card">
+              <h3>{product.name}</h3>
+              <p className="project-description">{product.description}</p>
               <p className="project-tech">
-                <strong>Technologies:</strong> {project.technologies || 'N/A'}
+                <strong>Category:</strong> {product.category || 'N/A'}<br />
+                <strong>Price:</strong> ${product.price?.toFixed(2) || '0.00'}<br />
+                <strong>Stock:</strong> {product.stock || 0}
               </p>
-              {project.link && (
-                <p className="project-tech">
-                  <strong>Link:</strong> <a href={project.link}>{project.link}</a>
-                </p>
-              )}
               <div className="project-actions">
-                <button className="btn btn-edit" onClick={() => openEditForm(project)}>
+                <Link className="btn btn-info" to={`/products/${product.id}`}>
+                  View
+                </Link>
+                <button className="btn btn-edit" onClick={() => openEditForm(product)}>
                   Edit
                 </button>
-                <button className="btn btn-delete" onClick={() => handleDeleteProject(project.id)}>
+                <button className="btn btn-delete" onClick={() => handleDeleteProduct(product.id)}>
                   Delete
                 </button>
               </div>

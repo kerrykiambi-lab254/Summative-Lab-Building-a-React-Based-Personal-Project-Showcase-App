@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { renderHook, act } from '@testing-library/react';
+import { renderHook, act, waitFor } from '@testing-library/react';
 import useLocalStorage from '../hooks/useLocalStorage';
 import useFetch from '../hooks/useFetch';
 
@@ -68,8 +68,9 @@ describe('Custom Hooks', () => {
       
       expect(result.current.loading).toBe(true);
       
-      // Wait for the fetch to complete
-      await new Promise((resolve) => setTimeout(resolve, 100));
+      await waitFor(() => {
+        expect(result.current.loading).toBe(false);
+      });
     });
 
     it('should handle fetch errors', async () => {
@@ -82,11 +83,10 @@ describe('Custom Hooks', () => {
 
       const { result } = renderHook(() => useFetch('https://api.example.com'));
       
-      // Wait for the fetch to complete
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      
-      expect(result.current.error).toBeTruthy();
-      expect(result.current.loading).toBe(false);
+      await waitFor(() => {
+        expect(result.current.error).toBeTruthy();
+        expect(result.current.loading).toBe(false);
+      });
     });
   });
 });

@@ -5,13 +5,13 @@ import { useState, useEffect } from 'react';
  * 
  * Handles asynchronous data fetching with loading and error states.
  * Automatically refetches when the URL changes.
- * Useful for simulated backend API calls (e.g., fetching from mock db.json).
+ * Useful for general data fetching in components.
  * 
- * @param {string} url - The API endpoint URL to fetch from
+ * @param {string} url - The endpoint URL to fetch from
  * @returns {object} - Object containing { data, loading, error }
  * 
  * Usage:
- *   const { data, loading, error } = useFetch('http://localhost:3000/products');
+ *   const { data, loading, error } = useFetch('https://api.example.com/products');
  *   if (loading) return <p>Loading...</p>;
  *   if (error) return <p>Error: {error}</p>;
  *   return <div>{JSON.stringify(data)}</div>;

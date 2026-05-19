@@ -1,28 +1,62 @@
-# React + Vite
+﻿# React Product Admin Portal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project is a React + Vite single-page application for managing a product catalog using browser localStorage.
 
-## Git Workflow
+## What it does
 
-This project uses a feature-branch workflow for clean history:
+- Landing page for the admin portal
+- Product listing page with search and responsive cards
+- Add product form for creating new products
+- Edit form for updating product details
+- Product detail page with editable product view
+- CRUD operations persisted locally in the browser
 
-- new features or fixes are developed on dedicated branches
-- branches are merged into `main` after review
-- merged branches are deleted to keep the repository clean
+## Run the app
 
-Currently, `feature/git-management` was created, committed, merged, and removed to demonstrate proper Git branch usage.
+```bash
+npm run dev
+```
 
-Currently, two official plugins are available:
+Open the Vite app in your browser to view the admin portal.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Testing
 
-## React Compiler
+Run the test suite with:
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+```bash
+npm test -- --run
+```
 
-Note: This will impact Vite dev & build performances.
+## Important files
 
-## Expanding the ESLint configuration
+In another terminal:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run dev
+```
+
+Open the Vite app in your browser to view the admin portal.
+
+## Testing
+
+Run the test suite with:
+
+```bash
+npm test -- --run
+```
+
+## Important files
+
+- `src/components/ProjectList.jsx` — product listing, search, create, edit, delete
+- `src/components/ProjectForm.jsx` — add/edit product form
+- `src/components/AddProduct.jsx` — page for adding new products
+- `src/components/EditProduct.jsx` — page for editing existing products
+- `src/components/ProjectDetail.jsx` — product detail page
+- `src/hooks/useFetch.js` — custom hook for general data fetching
+- `src/data/sampleProducts.js` — initial sample products loaded into localStorage
+
+## Notes
+
+- The app uses React Router v6 for client-side routes.
+- Product data is persisted in localStorage under the `products` key.
+- The tests validate local CRUD operations and navigation.

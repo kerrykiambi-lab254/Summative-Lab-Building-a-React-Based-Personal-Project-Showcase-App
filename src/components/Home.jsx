@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/Home.css';
 
@@ -14,11 +14,11 @@ const Home = () => {
         <p className="eyebrow">E-Commerce Admin Portal</p>
         <h1>Welcome to My Portfolio</h1>
         <p className="hero-description">
-          Manage an e-commerce product catalog with a modern React-based administrator portal. 
-          Create, read, update, and delete products with real-time search functionality, 
+          Manage an e-commerce product catalog with a modern React-based administrator portal.
+          Create, read, update, and delete products with real-time search functionality,
           persistent data storage, and responsive design.
         </p>
-        
+
         <h2 style={{ marginTop: '1.5rem', fontSize: '1.3rem', marginBottom: '1rem' }}>The Scenario</h2>
         <p style={{ marginBottom: '0.5rem' }}>
           <strong>Your Mission:</strong> Build an administrator portal for an e-commerce website featuring:
@@ -31,20 +31,20 @@ const Home = () => {
           <li>🔍 Dynamic search functionality to quickly find products</li>
           <li>📱 Responsive design optimized for all screen sizes</li>
         </ul>
-        
+
         <h2 style={{ fontSize: '1.3rem', marginBottom: '1rem' }}>Key Technologies</h2>
         <ul style={{ marginBottom: '1.5rem', marginLeft: '1.5rem', lineHeight: '1.8' }}>
           <li>⚛️ <strong>React Hooks:</strong> useState, useEffect, useMemo for advanced state management</li>
           <li>🔀 <strong>Client-Side Routing:</strong> React Router for navigation between pages</li>
-          <li>💾 <strong>Persistent Data:</strong> Custom hooks (useLocalStorage, useFetch) for data persistence</li>
-          <li>🧪 <strong>Comprehensive Testing:</strong> Jest and React Testing Library</li>
+          <li>💾 <strong>Persistent Data:</strong> Custom hooks (useLocalStorage) for data persistence</li>
+          <li>🧪 <strong>Comprehensive Testing:</strong> Vitest and React Testing Library</li>
         </ul>
-        
+
         <div className="hero-buttons">
-          <Link to="/projects" className="btn btn-primary">
+          <Link to="/products" className="btn btn-primary">
             View Products
           </Link>
-          <Link to="/projects/new" className="btn btn-secondary">
+          <Link to="/products/new" className="btn btn-secondary">
             Add New Product
           </Link>
         </div>

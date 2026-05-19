@@ -1,31 +1,36 @@
-import React from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import useLocalStorage from '../hooks/useLocalStorage';
+import sampleProducts from '../data/sampleProducts';
 import ProjectForm from './ProjectForm';
 
 const EditProduct = () => {
   const { id } = useParams();
-  const [projects, setProjects] = useLocalStorage('projects', []);
+  const [products, setProducts] = useLocalStorage('products', sampleProducts);
+  const [product, setProduct] = useState(null);
   const navigate = useNavigate();
 
-  const project = projects.find((item) => item.id === parseInt(id, 10));
+  useEffect(() => {
+    const found = products.find((item) => item.id === Number(id));
+    setProduct(found || null);
+  }, [id, products]);
 
-  const handleSave = (updatedProject) => {
-    setProjects(
-      projects.map((item) =>
-        item.id === project.id ? { ...item, ...updatedProject } : item
+  const handleSave = (updatedProduct) => {
+    setProducts((current) =>
+      current.map((item) =>
+        item.id === Number(id) ? { ...item, ...updatedProduct } : item
       )
     );
-    navigate(`/projects/${project.id}`);
+    navigate(`/products/${id}`);
   };
 
-  if (!project) {
+  if (!product) {
     return (
       <div className="projects-container">
         <div className="empty-state">
-          <p>Project not found.</p>
-          <button className="btn btn-primary" onClick={() => navigate('/projects')}>
-            Back to Projects
+          <p>Product not found or could not be loaded.</p>
+          <button className="btn btn-primary" onClick={() => navigate('/products')}>
+            Back to Products
           </button>
         </div>
       </div>
@@ -35,9 +40,9 @@ const EditProduct = () => {
   return (
     <div className="form-wrapper">
       <ProjectForm
-        project={project}
+        product={product}
         onSave={handleSave}
-        onCancel={() => navigate(`/projects/${project.id}`)}
+        onCancel={() => navigate(`/products/${id}`)}
       />
     </div>
   );

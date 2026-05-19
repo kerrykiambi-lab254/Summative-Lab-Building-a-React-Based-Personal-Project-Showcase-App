@@ -1,25 +1,28 @@
-import React from 'react';
+﻿import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import useLocalStorage from '../hooks/useLocalStorage';
+import sampleProducts from '../data/sampleProducts';
 import ProjectForm from './ProjectForm';
 
 const AddProduct = () => {
-  const [projects, setProjects] = useLocalStorage('projects', []);
   const navigate = useNavigate();
+  const [products, setProducts] = useLocalStorage('products', sampleProducts);
 
-  const handleSave = (project) => {
-    const newProject = {
-      ...project,
-      id: Date.now(),
-    };
+  const handleSave = (product) => {
+    setProducts((current) => [
+      ...current,
+      {
+        id: current.length > 0 ? Math.max(...current.map((item) => item.id)) + 1 : 1,
+        ...product,
+      },
+    ]);
 
-    setProjects([...projects, newProject]);
-    navigate('/projects');
+    navigate('/products');
   };
 
   return (
     <div className="form-page">
-      <ProjectForm onSave={handleSave} onCancel={() => navigate('/projects')} />
+      <ProjectForm onSave={handleSave} onCancel={() => navigate('/products')} />
     </div>
   );
 };

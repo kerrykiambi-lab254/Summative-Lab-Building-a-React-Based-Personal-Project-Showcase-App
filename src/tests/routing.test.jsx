@@ -15,14 +15,14 @@ describe('Client-Side Routing', () => {
     expect(screen.getByText(/Welcome to My Portfolio/i)).toBeInTheDocument();
   });
 
-  it('should navigate to Projects page', () => {
+  it('should navigate to Products page', async () => {
     render(
-      <MemoryRouter initialEntries={['/projects']}>
+      <MemoryRouter initialEntries={['/products']}>
         <App />
       </MemoryRouter>
     );
     
-    expect(screen.getByText(/My Projects/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Product Catalog/i)).toBeInTheDocument();
   });
 
   it('should navigate to About page', () => {
@@ -54,23 +54,23 @@ describe('Client-Side Routing', () => {
     
     const nav = screen.getByRole('navigation');
     expect(within(nav).getByRole('link', { name: /Home/i })).toBeInTheDocument();
-    expect(within(nav).getByRole('link', { name: /Projects/i })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: /Products/i })).toBeInTheDocument();
     expect(within(nav).getByRole('link', { name: /About/i })).toBeInTheDocument();
     expect(within(nav).getByRole('link', { name: /Contact/i })).toBeInTheDocument();
   });
 
-  it('should have Project Showcase logo', () => {
+  it('should have Product Showcase logo', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
         <App />
       </MemoryRouter>
     );
     
-    expect(screen.getByText(/Project Showcase/i)).toBeInTheDocument();
+    expect(screen.getByText(/Product Showcase/i)).toBeInTheDocument();
   });
 
   it('should render multiple routes with clear navigation', () => {
-    const routes = ['/', '/projects', '/about', '/contact'];
+    const routes = ['/', '/products', '/about', '/contact'];
     
     routes.forEach((route) => {
       const { unmount } = render(
@@ -80,7 +80,7 @@ describe('Client-Side Routing', () => {
       );
       
       // Should always have navigation
-      expect(screen.getByText(/Project Showcase/i)).toBeInTheDocument();
+      expect(screen.getByText(/Product Showcase/i)).toBeInTheDocument();
       unmount();
     });
   });

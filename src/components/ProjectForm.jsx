@@ -1,49 +1,44 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import '../styles/ProjectForm.css';
 
 /**
  * ProjectForm Component - Product Form Handler
- * 
- * Reusable form component for creating and editing projects/products.
+ *
+ * Reusable form component for creating and editing products.
  * Uses controlled components with React state for form handling.
- * Includes validation for required fields.
- * 
- * @param {object} project - Existing project object (if editing), null for new project
- * @param {function} onSave - Callback function when form is submitted
- * @param {function} onCancel - Callback function when form is cancelled
  */
-const ProjectForm = ({ project, onSave, onCancel }) => {
-  // Form data state with controlled inputs
+const ProjectForm = ({ product, onSave, onCancel }) => {
   const [formData, setFormData] = useState({
-    title: '',
+    name: '',
     description: '',
-    technologies: '',
-    link: '',
+    category: '',
+    price: '',
+    stock: '',
+    sku: '',
   });
 
-  /**
-   * useEffect: Populates form fields when editing an existing project
-   * Clears form when creating a new project (project === null)
-   * Dependency on 'project' ensures form updates when a different project is selected
-   */
   useEffect(() => {
-    if (project) {
+    if (product) {
       setFormData({
-        title: project.title || '',
-        description: project.description || '',
-        technologies: project.technologies || '',
-        link: project.link || '',
+        name: product.name || '',
+        description: product.description || '',
+        category: product.category || '',
+        price: product.price || '',
+        stock: product.stock || '',
+        sku: product.sku || '',
       });
     } else {
-      setFormData({ title: '', description: '', technologies: '', link: '' });
+      setFormData({
+        name: '',
+        description: '',
+        category: '',
+        price: '',
+        stock: '',
+        sku: '',
+      });
     }
-  }, [project]);
+  }, [product]);
 
-  /**
-   * Handles form input changes using event delegation
-   * Updates the corresponding field in formData state
-   * @param {object} e - Event object from input change
-   */
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -52,47 +47,48 @@ const ProjectForm = ({ project, onSave, onCancel }) => {
     }));
   };
 
-  /**
-   * Form submission handler
-   * - Prevents default form submission
-   * - Validates required fields (title and description)
-   * - Trims whitespace from all fields
-   * - Calls onSave callback with cleaned form data
-   * - Resets form if creating new project
-   * @param {object} e - Form submission event
-   */
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.title.trim() || !formData.description.trim()) {
+
+    if (!formData.name.trim() || !formData.description.trim()) {
       alert('Please fill in all required fields.');
       return;
     }
 
     onSave({
-      title: formData.title.trim(),
+      name: formData.name.trim(),
       description: formData.description.trim(),
-      technologies: formData.technologies.trim(),
-      link: formData.link.trim(),
+      category: formData.category.trim(),
+      price: parseFloat(formData.price) || 0,
+      stock: parseInt(formData.stock, 10) || 0,
+      sku: formData.sku.trim(),
     });
 
-    if (!project) {
-      setFormData({ title: '', description: '', technologies: '', link: '' });
+    if (!product) {
+      setFormData({
+        name: '',
+        description: '',
+        category: '',
+        price: '',
+        stock: '',
+        sku: '',
+      });
     }
   };
 
   return (
     <form className="project-form" onSubmit={handleSubmit}>
-      <h2>{project?.id ? 'Edit Project' : 'Add New Project'}</h2>
+      <h2>{product?.id ? 'Edit Product' : 'Add New Product'}</h2>
 
       <div className="form-group">
-        <label htmlFor="title">Project Title *</label>
+        <label htmlFor="name">Product Name *</label>
         <input
-          id="title"
+          id="name"
           type="text"
-          name="title"
-          value={formData.title}
+          name="name"
+          value={formData.name}
           onChange={handleChange}
-          placeholder="Enter project title"
+          placeholder="Enter product name"
           required
         />
       </div>
@@ -104,39 +100,66 @@ const ProjectForm = ({ project, onSave, onCancel }) => {
           name="description"
           value={formData.description}
           onChange={handleChange}
-          placeholder="Describe the project"
+          placeholder="Describe the product"
           rows="4"
           required
         />
       </div>
 
       <div className="form-group">
-        <label htmlFor="technologies">Technologies</label>
+        <label htmlFor="category">Category</label>
         <input
-          id="technologies"
+          id="category"
           type="text"
-          name="technologies"
-          value={formData.technologies}
+          name="category"
+          value={formData.category}
           onChange={handleChange}
-          placeholder="React, Node, CSS"
+          placeholder="e.g., Electronics, Home, Audio"
         />
       </div>
 
       <div className="form-group">
-        <label htmlFor="link">Project Link</label>
+        <label htmlFor="price">Price ($)</label>
         <input
-          id="link"
-          type="url"
-          name="link"
-          value={formData.link}
+          id="price"
+          type="number"
+          name="price"
+          value={formData.price}
           onChange={handleChange}
-          placeholder="https://example.com"
+          placeholder="0.00"
+          step="0.01"
+          min="0"
+        />
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="stock">Stock Quantity</label>
+        <input
+          id="stock"
+          type="number"
+          name="stock"
+          value={formData.stock}
+          onChange={handleChange}
+          placeholder="0"
+          min="0"
+        />
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="sku">SKU</label>
+        <input
+          id="sku"
+          type="text"
+          name="sku"
+          value={formData.sku}
+          onChange={handleChange}
+          placeholder="e.g., TH-100"
         />
       </div>
 
       <div className="form-actions">
         <button type="submit" className="btn btn-primary">
-          {project?.id ? 'Update Project' : 'Create Project'}
+          {product?.id ? 'Update Product' : 'Create Product'}
         </button>
         {onCancel && (
           <button type="button" className="btn btn-secondary" onClick={onCancel}>

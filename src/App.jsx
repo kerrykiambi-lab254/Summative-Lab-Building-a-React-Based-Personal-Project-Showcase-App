@@ -17,10 +17,6 @@ function App() {
       <main className="main-content">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<ProjectList />} />
-          <Route path="/projects/new" element={<AddProduct />} />
-          <Route path="/projects/:id" element={<ProjectDetail />} />
-          <Route path="/projects/:id/edit" element={<EditProduct />} />
           <Route path="/products" element={<ProjectList />} />
           <Route path="/products/new" element={<AddProduct />} />
           <Route path="/products/:id" element={<ProjectDetail />} />

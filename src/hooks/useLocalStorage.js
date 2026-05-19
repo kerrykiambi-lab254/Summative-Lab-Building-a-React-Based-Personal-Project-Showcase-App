@@ -11,7 +11,7 @@ import { useState, useEffect } from 'react';
  * @returns {[*, function]} - Array containing [storedValue, setValue] similar to useState
  * 
  * Usage:
- *   const [projects, setProjects] = useLocalStorage('projects', []);
+ *   const [products, setProducts] = useLocalStorage('products', []);
  */
 export const useLocalStorage = (key, initialValue) => {
   // Initialize state from localStorage or use the provided initialValue

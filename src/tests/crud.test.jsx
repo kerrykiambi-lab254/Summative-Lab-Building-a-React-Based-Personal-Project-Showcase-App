@@ -34,7 +34,7 @@ describe('Product CRUD operations', () => {
     fireEvent.click(screen.getByRole('button', { name: /Create Product/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/Test Product/i)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /Test Product/i })).toBeInTheDocument();
     });
   });
 
